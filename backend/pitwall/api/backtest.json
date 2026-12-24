@@ -1,0 +1,122 @@
+{
+ "strategy": [
+  {
+   "group": "2024 and 2025",
+   "rival": "the team's own plan",
+   "places": {
+    "value": 0.0024821428571428056,
+    "se": 0.18147572972855436
+   },
+   "places_verdict": "no clear difference",
+   "time_s": {
+    "value": -1.264407803927501,
+    "se": 2.0433848006910877
+   },
+   "time_verdict": "no clear difference"
+  },
+  {
+   "group": "2024 and 2025",
+   "rival": "one stop at half distance",
+   "places": {
+    "value": -0.034996031746031754,
+    "se": 0.12137836289032615
+   },
+   "places_verdict": "no clear difference",
+   "time_s": {
+    "value": -1.0115218268342612,
+    "se": 1.2691014911417364
+   },
+   "time_verdict": "no clear difference"
+  },
+  {
+   "group": "2024 and 2025",
+   "rival": "the usual plan at the circuit",
+   "places": {
+    "value": -0.9265119047619049,
+    "se": 0.2670072223754389
+   },
+   "places_verdict": "better",
+   "time_s": {
+    "value": -9.195687678961956,
+    "se": 2.377556810906253
+   },
+   "time_verdict": "better"
+  },
+  {
+   "group": "2026",
+   "rival": "the team's own plan",
+   "places": {
+    "value": 0.03540277777777777,
+    "se": 0.2457963418173279
+   },
+   "places_verdict": "no clear difference",
+   "time_s": {
+    "value": -0.9648789818593373,
+    "se": 2.419474347428344
+   },
+   "time_verdict": "no clear difference"
+  },
+  {
+   "group": "2026",
+   "rival": "one stop at half distance",
+   "places": {
+    "value": -0.9838518518518519,
+    "se": 0.45598859198662844
+   },
+   "places_verdict": "better",
+   "time_s": {
+    "value": -9.371269388802931,
+    "se": 3.2618759527686323
+   },
+   "time_verdict": "better"
+  },
+  {
+   "group": "2026",
+   "rival": "the usual plan at the circuit",
+   "places": {
+    "value": -1.2117314814814817,
+    "se": 0.4449629916434177
+   },
+   "places_verdict": "better",
+   "time_s": {
+    "value": -11.263911626789817,
+    "se": 3.2099043698249874
+   },
+   "time_verdict": "better"
+  }
+ ],
+ "coverage": [
+  {
+   "group": "2024 and 2025",
+   "races": 42,
+   "level_80": {
+    "value": 0.832736320778363,
+    "se": 0.010800258457226476
+   },
+   "level_95": {
+    "value": 0.9546710970513909,
+    "se": 0.004992993329453731
+   },
+   "wear_correlation": {
+    "value": 0.4533227538379971,
+    "se": 0.12722157493989478
+   }
+  },
+  {
+   "group": "2026",
+   "races": 18,
+   "level_80": {
+    "value": 0.7912681060949536,
+    "se": 0.028214291863633487
+   },
+   "level_95": {
+    "value": 0.9345645202588329,
+    "se": 0.011166619941408015
+   },
+   "wear_correlation": {
+    "value": -0.30307179804997636,
+    "se": 0.23448267241222437
+   }
+  }
+ ]
+}

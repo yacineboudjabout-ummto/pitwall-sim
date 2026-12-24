@@ -1,0 +1,3981 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pit-Wall",
+    "description": "F1 race strategy simulator. Unofficial project, not associated with Formula 1, the FIA or any team.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/seasons": {
+      "get": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Seasons",
+        "operationId": "seasons_api_v1_seasons_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array",
+                  "title": "Response Seasons Api V1 Seasons Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races": {
+      "get": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Races",
+        "operationId": "races_api_v1_races_get",
+        "parameters": [
+          {
+            "name": "season",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Season"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RaceSummary"
+                  },
+                  "title": "Response Races Api V1 Races Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{race_id}": {
+      "get": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Race",
+        "operationId": "race_api_v1_races__race_id__get",
+        "parameters": [
+          {
+            "name": "race_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$",
+              "title": "Race Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RaceDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{race_id}/track": {
+      "get": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Track",
+        "description": "The circuit in three dimensions.",
+        "operationId": "track_api_v1_races__race_id__track_get",
+        "parameters": [
+          {
+            "name": "race_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$",
+              "title": "Race Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{race_id}/timing": {
+      "get": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Timing",
+        "description": "When each car crossed the line, for the replay.",
+        "operationId": "timing_api_v1_races__race_id__timing_get",
+        "parameters": [
+          {
+            "name": "race_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$",
+              "title": "Race Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimingView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/outlines": {
+      "get": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Outlines",
+        "description": "Every stored circuit from above, for small drawings.",
+        "operationId": "outlines_api_v1_outlines_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Outline"
+                  },
+                  "type": "array",
+                  "title": "Response Outlines Api V1 Outlines Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{race_id}/prepare": {
+      "post": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Prepare",
+        "operationId": "prepare_api_v1_races__race_id__prepare_post",
+        "parameters": [
+          {
+            "name": "race_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$",
+              "title": "Race Id"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{race_id}/tyres": {
+      "get": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Tyres",
+        "operationId": "tyres_api_v1_races__race_id__tyres_get",
+        "parameters": [
+          {
+            "name": "race_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$",
+              "title": "Race Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TyresView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{race_id}/simulate": {
+      "post": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Simulate",
+        "operationId": "simulate_api_v1_races__race_id__simulate_post",
+        "parameters": [
+          {
+            "name": "race_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$",
+              "title": "Race Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutcomeView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{race_id}/compare": {
+      "post": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Compare",
+        "operationId": "compare_api_v1_races__race_id__compare_post",
+        "parameters": [
+          {
+            "name": "race_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$",
+              "title": "Race Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{race_id}/optimize": {
+      "post": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Optimize",
+        "description": "Search a strategy. With events in the scenario, react to them instead.",
+        "operationId": "optimize_api_v1_races__race_id__optimize_post",
+        "parameters": [
+          {
+            "name": "race_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$",
+              "title": "Race Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptimizeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{race_id}/field": {
+      "post": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Field",
+        "description": "A recommendation for every car.",
+        "operationId": "field_api_v1_races__race_id__field_post",
+        "parameters": [
+          {
+            "name": "race_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$",
+              "title": "Race Id"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{race_id}/call": {
+      "post": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Call",
+        "description": "Box now or stay out, from what was known when the lap began.",
+        "operationId": "call_api_v1_races__race_id__call_post",
+        "parameters": [
+          {
+            "name": "race_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$",
+              "title": "Race Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CallRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{race_id}/undercut": {
+      "post": {
+        "tags": [
+          "races"
+        ],
+        "summary": "Undercut",
+        "operationId": "undercut_api_v1_races__race_id__undercut_post",
+        "parameters": [
+          {
+            "name": "race_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$",
+              "title": "Race Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UndercutRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UndercutView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fetch": {
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Fetch",
+        "description": "Download races from OpenF1. Races already stored are skipped.",
+        "operationId": "fetch_api_v1_fetch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FetchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/media": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Media",
+        "description": "The stored photographs, with author and licence.",
+        "operationId": "media_api_v1_media_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Fetch Media",
+        "description": "Download photographs or circuit shapes. What is stored is skipped.",
+        "operationId": "fetch_media_api_v1_media_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MediaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/media/{kind}/{name}.webp": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Picture",
+        "operationId": "picture_api_v1_media__kind___name__webp_get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "driver",
+                "car",
+                "circuit"
+              ],
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{2,60}$",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Job",
+        "operationId": "job_api_v1_jobs__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}/result": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Result",
+        "operationId": "result_api_v1_jobs__job_id__result_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AdviceView"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FieldAdvice"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Result Api V1 Jobs  Job Id  Result Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}/events": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Events",
+        "description": "Progress as Server-Sent Events. Each one holds a JobView.",
+        "operationId": "events_api_v1_jobs__job_id__events_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtest": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Backtest",
+        "operationId": "backtest_api_v1_backtest_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BacktestView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such race, driver or job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The models for this race are not ready yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value is wrong, or there is not enough data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many simulations are waiting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdviceView": {
+        "properties": {
+          "driver": {
+            "type": "string",
+            "title": "Driver"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/PlanView"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/OutcomeView"
+          },
+          "too_close": {
+            "type": "boolean",
+            "title": "Too Close"
+          },
+          "windows": {
+            "items": {
+              "$ref": "#/components/schemas/Window"
+            },
+            "type": "array",
+            "title": "Windows"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "ranked": {
+            "items": {
+              "$ref": "#/components/schemas/RankedPlan"
+            },
+            "type": "array",
+            "title": "Ranked"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "driver",
+          "plan",
+          "outcome",
+          "too_close",
+          "windows",
+          "reasons",
+          "ranked"
+        ],
+        "title": "AdviceView"
+      },
+      "BacktestCoverage": {
+        "properties": {
+          "group": {
+            "type": "string",
+            "title": "Group"
+          },
+          "races": {
+            "type": "integer",
+            "title": "Races"
+          },
+          "level_80": {
+            "$ref": "#/components/schemas/Measured"
+          },
+          "level_95": {
+            "$ref": "#/components/schemas/Measured"
+          },
+          "wear_correlation": {
+            "$ref": "#/components/schemas/Measured"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "group",
+          "races",
+          "level_80",
+          "level_95",
+          "wear_correlation"
+        ],
+        "title": "BacktestCoverage"
+      },
+      "BacktestRow": {
+        "properties": {
+          "group": {
+            "type": "string",
+            "title": "Group"
+          },
+          "rival": {
+            "type": "string",
+            "title": "Rival"
+          },
+          "places": {
+            "$ref": "#/components/schemas/Measured"
+          },
+          "places_verdict": {
+            "type": "string",
+            "title": "Places Verdict"
+          },
+          "time_s": {
+            "$ref": "#/components/schemas/Measured"
+          },
+          "time_verdict": {
+            "type": "string",
+            "title": "Time Verdict"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "group",
+          "rival",
+          "places",
+          "places_verdict",
+          "time_s",
+          "time_verdict"
+        ],
+        "title": "BacktestRow"
+      },
+      "BacktestView": {
+        "properties": {
+          "strategy": {
+            "items": {
+              "$ref": "#/components/schemas/BacktestRow"
+            },
+            "type": "array",
+            "title": "Strategy"
+          },
+          "coverage": {
+            "items": {
+              "$ref": "#/components/schemas/BacktestCoverage"
+            },
+            "type": "array",
+            "title": "Coverage"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "strategy",
+          "coverage"
+        ],
+        "title": "BacktestView"
+      },
+      "BoxRule": {
+        "properties": {
+          "on": {
+            "type": "string",
+            "enum": [
+              "sc",
+              "vsc"
+            ],
+            "title": "On"
+          },
+          "first_lap": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "First Lap"
+          },
+          "last_lap": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Last Lap"
+          },
+          "min_tyre_age": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Min Tyre Age",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "on",
+          "first_lap",
+          "last_lap"
+        ],
+        "title": "BoxRule",
+        "description": "Bring the next planned stop forward when the race is neutralised.\n\nExample: box if a Safety Car is out between laps 18 and 28 and the tyres have done 8 laps."
+      },
+      "CallRequest": {
+        "properties": {
+          "driver": {
+            "type": "string",
+            "maxLength": 4,
+            "minLength": 1,
+            "title": "Driver"
+          },
+          "lap": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 2.0,
+            "title": "Lap"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "driver",
+          "lap"
+        ],
+        "title": "CallRequest"
+      },
+      "CallView": {
+        "properties": {
+          "lap": {
+            "type": "integer",
+            "title": "Lap"
+          },
+          "call": {
+            "type": "string",
+            "enum": [
+              "box now",
+              "stay out",
+              "extend",
+              "no more stops"
+            ],
+            "title": "Call"
+          },
+          "next_stop": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Stop"
+          },
+          "next_compound": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "SOFT",
+                  "MEDIUM",
+                  "HARD"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Compound"
+          },
+          "too_close": {
+            "type": "boolean",
+            "title": "Too Close"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "team_stopped": {
+            "type": "boolean",
+            "title": "Team Stopped"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lap",
+          "call",
+          "next_stop",
+          "next_compound",
+          "too_close",
+          "reasons",
+          "team_stopped"
+        ],
+        "title": "CallView"
+      },
+      "CarTiming": {
+        "properties": {
+          "driver": {
+            "type": "string",
+            "title": "Driver"
+          },
+          "marks": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Marks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "driver",
+          "marks"
+        ],
+        "title": "CarTiming",
+        "description": "Seconds since the start of the race."
+      },
+      "CompareRequest": {
+        "properties": {
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/SimulateRequest"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Runs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "runs"
+        ],
+        "title": "CompareRequest"
+      },
+      "CompareResponse": {
+        "properties": {
+          "outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/OutcomeView"
+            },
+            "type": "array",
+            "title": "Outcomes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "outcomes"
+        ],
+        "title": "CompareResponse"
+      },
+      "Conditions": {
+        "properties": {
+          "air_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Air C"
+          },
+          "track_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track C"
+          },
+          "track_min_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track Min C"
+          },
+          "track_max_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track Max C"
+          },
+          "rain": {
+            "type": "boolean",
+            "title": "Rain"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "air_c",
+          "track_c",
+          "track_min_c",
+          "track_max_c",
+          "rain"
+        ],
+        "title": "Conditions"
+      },
+      "CurvePoint": {
+        "properties": {
+          "age": {
+            "type": "integer",
+            "title": "Age"
+          },
+          "low": {
+            "type": "number",
+            "title": "Low"
+          },
+          "middle": {
+            "type": "number",
+            "title": "Middle"
+          },
+          "high": {
+            "type": "number",
+            "title": "High"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "age",
+          "low",
+          "middle",
+          "high"
+        ],
+        "title": "CurvePoint"
+      },
+      "Driver": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "team": {
+            "type": "string",
+            "title": "Team"
+          },
+          "team_colour": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Colour"
+          },
+          "photo": {
+            "type": "string",
+            "title": "Photo"
+          },
+          "car_photo": {
+            "type": "string",
+            "title": "Car Photo"
+          },
+          "grid": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grid"
+          },
+          "finish": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finish"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "finished",
+              "dnf",
+              "dns",
+              "dsq",
+              "unclassified"
+            ],
+            "title": "Status"
+          },
+          "laps": {
+            "type": "integer",
+            "title": "Laps"
+          },
+          "points": {
+            "type": "number",
+            "title": "Points"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "number",
+          "code",
+          "name",
+          "team",
+          "team_colour",
+          "photo",
+          "car_photo",
+          "grid",
+          "finish",
+          "status",
+          "laps",
+          "points"
+        ],
+        "title": "Driver"
+      },
+      "FetchRequest": {
+        "properties": {
+          "season": {
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 2023.0,
+            "title": "Season"
+          },
+          "circuit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Circuit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "season"
+        ],
+        "title": "FetchRequest"
+      },
+      "FieldAdvice": {
+        "properties": {
+          "drivers": {
+            "items": {
+              "$ref": "#/components/schemas/AdviceView"
+            },
+            "type": "array",
+            "title": "Drivers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "drivers"
+        ],
+        "title": "FieldAdvice",
+        "description": "One recommendation per car, for the Gantt."
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "stored_races": {
+            "type": "integer",
+            "title": "Stored Races"
+          },
+          "real_races": {
+            "type": "integer",
+            "title": "Real Races"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "stored_races",
+          "real_races"
+        ],
+        "title": "Health"
+      },
+      "JobView": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed"
+            ],
+            "title": "State"
+          },
+          "progress": {
+            "type": "number",
+            "title": "Progress"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Problem"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "state",
+          "progress",
+          "message"
+        ],
+        "title": "JobView"
+      },
+      "LapPoint": {
+        "properties": {
+          "age": {
+            "type": "integer",
+            "title": "Age"
+          },
+          "loss": {
+            "type": "number",
+            "title": "Loss"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "age",
+          "loss"
+        ],
+        "title": "LapPoint"
+      },
+      "Measured": {
+        "properties": {
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "se": {
+            "type": "number",
+            "title": "Se"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "value",
+          "se"
+        ],
+        "title": "Measured"
+      },
+      "MediaRequest": {
+        "properties": {
+          "what": {
+            "type": "string",
+            "enum": [
+              "photos",
+              "circuits"
+            ],
+            "title": "What"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "what"
+        ],
+        "title": "MediaRequest"
+      },
+      "MediaView": {
+        "properties": {
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/PhotoView"
+            },
+            "type": "array",
+            "title": "Photos"
+          },
+          "missing": {
+            "type": "integer",
+            "title": "Missing"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "photos",
+          "missing"
+        ],
+        "title": "MediaView"
+      },
+      "OptimizeRequest": {
+        "properties": {
+          "driver": {
+            "type": "string",
+            "maxLength": 4,
+            "minLength": 1,
+            "title": "Driver"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/Scenario",
+            "default": {
+              "events": [],
+              "wear": 1.0,
+              "penalty_s": 0.0,
+              "slow_stop_s": 0.0
+            }
+          },
+          "objective": {
+            "type": "string",
+            "enum": [
+              "time",
+              "position",
+              "points",
+              "podium"
+            ],
+            "title": "Objective",
+            "default": "position"
+          },
+          "risk": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Risk",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "driver"
+        ],
+        "title": "OptimizeRequest"
+      },
+      "OutcomeView": {
+        "properties": {
+          "simulations": {
+            "type": "integer",
+            "title": "Simulations"
+          },
+          "positions": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Positions"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Measured"
+          },
+          "position_p10": {
+            "type": "integer",
+            "title": "Position P10"
+          },
+          "position_p50": {
+            "type": "integer",
+            "title": "Position P50"
+          },
+          "position_p90": {
+            "type": "integer",
+            "title": "Position P90"
+          },
+          "points": {
+            "$ref": "#/components/schemas/Measured"
+          },
+          "win": {
+            "$ref": "#/components/schemas/Measured"
+          },
+          "podium": {
+            "$ref": "#/components/schemas/Measured"
+          },
+          "in_points": {
+            "$ref": "#/components/schemas/Measured"
+          },
+          "retired": {
+            "type": "number",
+            "title": "Retired"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "simulations",
+          "positions",
+          "position",
+          "position_p10",
+          "position_p50",
+          "position_p90",
+          "points",
+          "win",
+          "podium",
+          "in_points",
+          "retired"
+        ],
+        "title": "OutcomeView"
+      },
+      "Outline": {
+        "properties": {
+          "race_id": {
+            "type": "string",
+            "title": "Race Id"
+          },
+          "points": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "race_id",
+          "points"
+        ],
+        "title": "Outline",
+        "description": "A circuit from above, in a square of 1000 by 1000."
+      },
+      "Period": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "green",
+              "yellow",
+              "vsc",
+              "sc",
+              "red"
+            ],
+            "title": "Status"
+          },
+          "lap_start": {
+            "type": "integer",
+            "title": "Lap Start"
+          },
+          "lap_end": {
+            "type": "integer",
+            "title": "Lap End"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "lap_start",
+          "lap_end"
+        ],
+        "title": "Period"
+      },
+      "PhotoView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "driver",
+              "car",
+              "circuit"
+            ],
+            "title": "Kind"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "shows": {
+            "type": "string",
+            "title": "Shows"
+          },
+          "small": {
+            "type": "string",
+            "title": "Small"
+          },
+          "large": {
+            "type": "string",
+            "title": "Large"
+          },
+          "author": {
+            "type": "string",
+            "title": "Author"
+          },
+          "licence": {
+            "type": "string",
+            "title": "Licence"
+          },
+          "licence_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Licence Url"
+          },
+          "page": {
+            "type": "string",
+            "title": "Page"
+          },
+          "focus": {
+            "type": "number",
+            "title": "Focus"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "key",
+          "shows",
+          "small",
+          "large",
+          "author",
+          "licence",
+          "licence_url",
+          "page",
+          "focus"
+        ],
+        "title": "PhotoView",
+        "description": "A stored photograph, with everything its licence asks us to show."
+      },
+      "PitWindow": {
+        "properties": {
+          "driver": {
+            "type": "string",
+            "title": "Driver"
+          },
+          "lap": {
+            "type": "integer",
+            "title": "Lap"
+          },
+          "enters_s": {
+            "type": "number",
+            "title": "Enters S"
+          },
+          "leaves_s": {
+            "type": "number",
+            "title": "Leaves S"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "driver",
+          "lap",
+          "enters_s",
+          "leaves_s"
+        ],
+        "title": "PitWindow"
+      },
+      "PlanView": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "strategy"
+        ],
+        "title": "PlanView"
+      },
+      "PlannedStop": {
+        "properties": {
+          "lap": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Lap"
+          },
+          "compound": {
+            "type": "string",
+            "enum": [
+              "SOFT",
+              "MEDIUM",
+              "HARD"
+            ],
+            "title": "Compound"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lap",
+          "compound"
+        ],
+        "title": "PlannedStop",
+        "description": "Pit at the end of `lap` and leave on `compound`."
+      },
+      "Problem": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "title": "Error"
+          },
+          "next_step": {
+            "type": "string",
+            "title": "Next Step"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error",
+          "next_step"
+        ],
+        "title": "Problem",
+        "description": "Every error has this shape: what went wrong, and what to do next."
+      },
+      "QualityCheck": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "info",
+              "ok",
+              "degraded",
+              "unusable"
+            ],
+            "title": "Level"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "level",
+          "detail"
+        ],
+        "title": "QualityCheck"
+      },
+      "RaceDetail": {
+        "properties": {
+          "summary": {
+            "$ref": "#/components/schemas/RaceSummary"
+          },
+          "laps": {
+            "type": "integer",
+            "title": "Laps"
+          },
+          "drivers": {
+            "items": {
+              "$ref": "#/components/schemas/Driver"
+            },
+            "type": "array",
+            "title": "Drivers"
+          },
+          "stints": {
+            "items": {
+              "$ref": "#/components/schemas/Stint"
+            },
+            "type": "array",
+            "title": "Stints"
+          },
+          "stops": {
+            "items": {
+              "$ref": "#/components/schemas/Stop"
+            },
+            "type": "array",
+            "title": "Stops"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/Period"
+            },
+            "type": "array",
+            "title": "Periods"
+          },
+          "wet_laps": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Wet Laps"
+          },
+          "conditions": {
+            "$ref": "#/components/schemas/Conditions"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/QualityCheck"
+            },
+            "type": "array",
+            "title": "Checks"
+          },
+          "positions": {
+            "additionalProperties": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Positions"
+          },
+          "history": {
+            "type": "integer",
+            "title": "History"
+          },
+          "engine_blocked": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Engine Blocked"
+          },
+          "models_ready": {
+            "type": "boolean",
+            "title": "Models Ready"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "summary",
+          "laps",
+          "drivers",
+          "stints",
+          "stops",
+          "periods",
+          "wet_laps",
+          "conditions",
+          "checks",
+          "positions",
+          "history",
+          "engine_blocked",
+          "models_ready"
+        ],
+        "title": "RaceDetail"
+      },
+      "RaceSummary": {
+        "properties": {
+          "race_id": {
+            "type": "string",
+            "title": "Race Id"
+          },
+          "season": {
+            "type": "integer",
+            "title": "Season"
+          },
+          "round": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Round"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "circuit": {
+            "type": "string",
+            "title": "Circuit"
+          },
+          "circuit_name": {
+            "type": "string",
+            "title": "Circuit Name"
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded",
+              "unusable"
+            ],
+            "title": "Quality"
+          },
+          "is_synthetic": {
+            "type": "boolean",
+            "title": "Is Synthetic"
+          },
+          "start_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start Time"
+          },
+          "has_track": {
+            "type": "boolean",
+            "title": "Has Track"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "race_id",
+          "season",
+          "round",
+          "name",
+          "circuit",
+          "circuit_name",
+          "quality",
+          "is_synthetic",
+          "start_time",
+          "has_track"
+        ],
+        "title": "RaceSummary"
+      },
+      "RankedPlan": {
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/PlanView"
+          },
+          "behind": {
+            "type": "number",
+            "title": "Behind"
+          },
+          "behind_se": {
+            "type": "number",
+            "title": "Behind Se"
+          },
+          "too_close": {
+            "type": "boolean",
+            "title": "Too Close"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "plan",
+          "behind",
+          "behind_se",
+          "too_close"
+        ],
+        "title": "RankedPlan"
+      },
+      "Scenario": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioEvent"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "title": "Events",
+            "default": []
+          },
+          "wear": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Wear",
+            "default": 1.0
+          },
+          "penalty_s": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Penalty S",
+            "default": 0.0
+          },
+          "slow_stop_s": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Slow Stop S",
+            "default": 0.0
+          },
+          "grid": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 30.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grid"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "SOFT",
+                  "MEDIUM",
+                  "HARD"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Scenario",
+        "description": "What differs from the race as expected."
+      },
+      "ScenarioEvent": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sc",
+              "vsc",
+              "red"
+            ],
+            "title": "Kind"
+          },
+          "lap": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Lap"
+          },
+          "laps": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Laps",
+            "default": 4
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "lap"
+        ],
+        "title": "ScenarioEvent"
+      },
+      "SimulateRequest": {
+        "properties": {
+          "driver": {
+            "type": "string",
+            "maxLength": 4,
+            "minLength": 1,
+            "title": "Driver"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/Scenario",
+            "default": {
+              "events": [],
+              "wear": 1.0,
+              "penalty_s": 0.0,
+              "slow_stop_s": 0.0
+            }
+          },
+          "simulations": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 1000.0,
+            "title": "Simulations",
+            "default": 4000
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "driver",
+          "strategy"
+        ],
+        "title": "SimulateRequest"
+      },
+      "Stint": {
+        "properties": {
+          "driver": {
+            "type": "string",
+            "title": "Driver"
+          },
+          "stint": {
+            "type": "integer",
+            "title": "Stint"
+          },
+          "lap_start": {
+            "type": "integer",
+            "title": "Lap Start"
+          },
+          "lap_end": {
+            "type": "integer",
+            "title": "Lap End"
+          },
+          "compound": {
+            "type": "string",
+            "enum": [
+              "SOFT",
+              "MEDIUM",
+              "HARD",
+              "INTERMEDIATE",
+              "WET",
+              "UNKNOWN"
+            ],
+            "title": "Compound"
+          },
+          "age_at_start": {
+            "type": "integer",
+            "title": "Age At Start"
+          },
+          "pace_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pace S"
+          },
+          "loss_per_lap_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loss Per Lap S"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "driver",
+          "stint",
+          "lap_start",
+          "lap_end",
+          "compound",
+          "age_at_start",
+          "pace_s",
+          "loss_per_lap_s"
+        ],
+        "title": "Stint"
+      },
+      "Stop": {
+        "properties": {
+          "driver": {
+            "type": "string",
+            "title": "Driver"
+          },
+          "lap": {
+            "type": "integer",
+            "title": "Lap"
+          },
+          "lane_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lane S"
+          },
+          "stationary_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stationary S"
+          },
+          "places_lost": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Places Lost"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "green",
+              "yellow",
+              "vsc",
+              "sc",
+              "red"
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "driver",
+          "lap",
+          "lane_s",
+          "stationary_s",
+          "places_lost",
+          "status"
+        ],
+        "title": "Stop"
+      },
+      "Strategy": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "enum": [
+              "SOFT",
+              "MEDIUM",
+              "HARD"
+            ],
+            "title": "Start"
+          },
+          "stops": {
+            "items": {
+              "$ref": "#/components/schemas/PlannedStop"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Stops",
+            "default": []
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/BoxRule"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "title": "Rules",
+            "default": []
+          },
+          "start_age": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Start Age",
+            "default": 0
+          },
+          "covers_undercut": {
+            "type": "boolean",
+            "title": "Covers Undercut",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start"
+        ],
+        "title": "Strategy"
+      },
+      "TimedPeriod": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "green",
+              "yellow",
+              "vsc",
+              "sc",
+              "red"
+            ],
+            "title": "Status"
+          },
+          "starts_s": {
+            "type": "number",
+            "title": "Starts S"
+          },
+          "ends_s": {
+            "type": "number",
+            "title": "Ends S"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "starts_s",
+          "ends_s"
+        ],
+        "title": "TimedPeriod"
+      },
+      "TimingView": {
+        "properties": {
+          "duration_s": {
+            "type": "number",
+            "title": "Duration S"
+          },
+          "cars": {
+            "items": {
+              "$ref": "#/components/schemas/CarTiming"
+            },
+            "type": "array",
+            "title": "Cars"
+          },
+          "pits": {
+            "items": {
+              "$ref": "#/components/schemas/PitWindow"
+            },
+            "type": "array",
+            "title": "Pits"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/TimedPeriod"
+            },
+            "type": "array",
+            "title": "Periods"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "duration_s",
+          "cars",
+          "pits",
+          "periods"
+        ],
+        "title": "TimingView",
+        "description": "What was timed. Where a car is between two marks is for the viewer to interpolate."
+      },
+      "TrackView": {
+        "properties": {
+          "race_id": {
+            "type": "string",
+            "title": "Race Id"
+          },
+          "is_synthetic": {
+            "type": "boolean",
+            "title": "Is Synthetic"
+          },
+          "driver": {
+            "type": "string",
+            "title": "Driver"
+          },
+          "lap": {
+            "type": "integer",
+            "title": "Lap"
+          },
+          "lap_time_s": {
+            "type": "number",
+            "title": "Lap Time S"
+          },
+          "length_m": {
+            "type": "number",
+            "title": "Length M"
+          },
+          "climb_m": {
+            "type": "number",
+            "title": "Climb M"
+          },
+          "x": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "X"
+          },
+          "y": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Y"
+          },
+          "z": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Z"
+          },
+          "time": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Time"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "race_id",
+          "is_synthetic",
+          "driver",
+          "lap",
+          "lap_time_s",
+          "length_m",
+          "climb_m",
+          "x",
+          "y",
+          "z",
+          "time"
+        ],
+        "title": "TrackView",
+        "description": "The line one car drove on one clean lap, in metres, as stations at equal distances."
+      },
+      "TyreCurve": {
+        "properties": {
+          "compound": {
+            "type": "string",
+            "enum": [
+              "SOFT",
+              "MEDIUM",
+              "HARD"
+            ],
+            "title": "Compound"
+          },
+          "curve": {
+            "items": {
+              "$ref": "#/components/schemas/CurvePoint"
+            },
+            "type": "array",
+            "title": "Curve"
+          },
+          "laps": {
+            "items": {
+              "$ref": "#/components/schemas/LapPoint"
+            },
+            "type": "array",
+            "title": "Laps"
+          },
+          "offset_s": {
+            "type": "number",
+            "title": "Offset S"
+          },
+          "wear_s": {
+            "type": "number",
+            "title": "Wear S"
+          },
+          "oldest_seen": {
+            "type": "number",
+            "title": "Oldest Seen"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "compound",
+          "curve",
+          "laps",
+          "offset_s",
+          "wear_s",
+          "oldest_seen"
+        ],
+        "title": "TyreCurve"
+      },
+      "TyresView": {
+        "properties": {
+          "curves": {
+            "items": {
+              "$ref": "#/components/schemas/TyreCurve"
+            },
+            "type": "array",
+            "title": "Curves"
+          },
+          "earlier_races": {
+            "type": "integer",
+            "title": "Earlier Races"
+          },
+          "earlier_here": {
+            "type": "integer",
+            "title": "Earlier Here"
+          },
+          "pit_loss_s": {
+            "type": "number",
+            "title": "Pit Loss S"
+          },
+          "pit_loss_sc_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pit Loss Sc S"
+          },
+          "pit_loss_vsc_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pit Loss Vsc S"
+          },
+          "chance_sc": {
+            "type": "number",
+            "title": "Chance Sc"
+          },
+          "chance_vsc": {
+            "type": "number",
+            "title": "Chance Vsc"
+          },
+          "chance_red": {
+            "type": "number",
+            "title": "Chance Red"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "curves",
+          "earlier_races",
+          "earlier_here",
+          "pit_loss_s",
+          "pit_loss_sc_s",
+          "pit_loss_vsc_s",
+          "chance_sc",
+          "chance_vsc",
+          "chance_red"
+        ],
+        "title": "TyresView"
+      },
+      "UndercutPoint": {
+        "properties": {
+          "lap": {
+            "type": "integer",
+            "title": "Lap"
+          },
+          "chance": {
+            "type": "number",
+            "title": "Chance"
+          },
+          "chance_together": {
+            "type": "number",
+            "title": "Chance Together"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lap",
+          "chance",
+          "chance_together"
+        ],
+        "title": "UndercutPoint"
+      },
+      "UndercutRequest": {
+        "properties": {
+          "gap_s": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Gap S"
+          },
+          "lap": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 2.0,
+            "title": "Lap"
+          },
+          "ahead_compound": {
+            "type": "string",
+            "enum": [
+              "SOFT",
+              "MEDIUM",
+              "HARD"
+            ],
+            "title": "Ahead Compound"
+          },
+          "ahead_age": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Ahead Age"
+          },
+          "behind_compound": {
+            "type": "string",
+            "enum": [
+              "SOFT",
+              "MEDIUM",
+              "HARD"
+            ],
+            "title": "Behind Compound"
+          },
+          "behind_age": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Behind Age"
+          },
+          "new_compound": {
+            "type": "string",
+            "enum": [
+              "SOFT",
+              "MEDIUM",
+              "HARD"
+            ],
+            "title": "New Compound",
+            "default": "HARD"
+          },
+          "pace_advantage_s": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": -2.0,
+            "title": "Pace Advantage S",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "gap_s",
+          "lap",
+          "ahead_compound",
+          "ahead_age",
+          "behind_compound",
+          "behind_age"
+        ],
+        "title": "UndercutRequest"
+      },
+      "UndercutView": {
+        "properties": {
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/UndercutPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "points"
+        ],
+        "title": "UndercutView"
+      },
+      "Window": {
+        "properties": {
+          "stop": {
+            "type": "integer",
+            "title": "Stop"
+          },
+          "laps": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Laps"
+          },
+          "best_lap": {
+            "type": "integer",
+            "title": "Best Lap"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "stop",
+          "laps",
+          "best_lap"
+        ],
+        "title": "Window"
+      }
+    }
+  }
+}

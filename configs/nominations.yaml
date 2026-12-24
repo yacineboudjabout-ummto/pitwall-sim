@@ -1,0 +1,71 @@
+# Pirelli compounds behind HARD, MEDIUM and SOFT, read on 2026-12-24.
+# basis: "stated" when the page names hard, medium and soft; "implied" when it gives the three
+#   compounds, or says they match another year, and we ordered them from hardest to softest.
+# Events that are not listed are unknown. Never fill one in without a source.
+# Sao Paulo 2025 is left out: the sources contradict each other.
+sources:
+  stats24: https://press.pirelli.com/all-the-2024-season-stats-from-the-earth-to-the-moon-almost-with-formula-1s-pirelli-tyres/
+  americas: https://press.pirelli.com/these-are-the-tyres-for-the-americas/
+  f1t: https://f1technical.net/news/25745
+  gpb: https://www.gpblog.com/en/news/330543/pirelli-shares-tyre-compounds-for-the-f1-grands-prix-in-2025.html
+  mon: https://press.pirelli.com/from-monaco-to-montreal-all-the-compounds-in-play/
+  spi: https://press.pirelli.com/both-new-and-familiar-for-spielberg-to-budapest/
+  speed: https://speedcafe.com/f1-news-2025-pirelli-confirms-compound-choices-for-final-ten-races/
+  pit: https://www.pitpass.com/81848/Pirelli-reveals-compounds-for-first-three-races-of-2026
+  zan: https://press.pirelli.com/tyre-compounds-selected-for-zandvoort-monza-and-madrid/
+  tyre: https://www.tyrepress.com/2026/11/pirelli-confirms-tyre-compound-selections-for-final-rounds-of-2026-f1-season/
+  aus26: https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-united-states-grand-prix.44LKddYSbUJK1LxMAa6VLI
+  mex25: https://www.tyrepress.com/2025/10/pirelli-announces-tyre-compounds-for-mexico-city-grand-prix/
+events:
+  2023:
+    albert-park: {hard: C2, medium: C3, soft: C4, basis: implied, source: stats24}
+    austin: {hard: C2, medium: C3, soft: C4, basis: implied, source: americas}
+    interlagos: {hard: C2, medium: C3, soft: C4, basis: stated, source: americas}
+    lusail: {hard: C1, medium: C2, soft: C3, basis: implied, source: f1t}
+    las-vegas: {hard: C3, medium: C4, soft: C5, basis: implied, source: f1t}
+    yas-marina: {hard: C3, medium: C4, soft: C5, basis: implied, source: f1t}
+  2024:
+    albert-park: {hard: C3, medium: C4, soft: C5, basis: implied, source: stats24}
+    shanghai: {hard: C2, medium: C3, soft: C4, basis: implied, source: gpb}
+    suzuka: {hard: C1, medium: C2, soft: C3, basis: implied, source: gpb}
+    bahrain: {hard: C1, medium: C2, soft: C3, basis: implied, source: gpb}
+    baku: {hard: C3, medium: C4, soft: C5, basis: implied, source: speed}
+    zandvoort: {hard: C1, medium: C2, soft: C3, basis: implied, source: speed}
+    spielberg: {hard: C3, medium: C4, soft: C5, basis: implied, source: spi}
+    spa: {hard: C2, medium: C3, soft: C4, basis: stated, source: spi}
+    hungaroring: {hard: C3, medium: C4, soft: C5, basis: implied, source: spi}
+    austin: {hard: C2, medium: C3, soft: C4, basis: stated, source: americas}
+    mexico-city: {hard: C3, medium: C4, soft: C5, basis: stated, source: americas}
+    interlagos: {hard: C3, medium: C4, soft: C5, basis: stated, source: americas}
+    las-vegas: {hard: C3, medium: C4, soft: C5, basis: stated, source: f1t}
+    lusail: {hard: C1, medium: C2, soft: C3, basis: stated, source: f1t}
+    yas-marina: {hard: C3, medium: C4, soft: C5, basis: implied, source: f1t}
+  2025:
+    albert-park: {hard: C3, medium: C4, soft: C5, basis: implied, source: gpb}
+    shanghai: {hard: C2, medium: C3, soft: C4, basis: implied, source: gpb}
+    suzuka: {hard: C1, medium: C2, soft: C3, basis: implied, source: gpb}
+    bahrain: {hard: C1, medium: C2, soft: C3, basis: implied, source: gpb}
+    imola: {hard: C4, medium: C5, soft: C6, basis: implied, source: mon}
+    monaco: {hard: C4, medium: C5, soft: C6, basis: implied, source: mon}
+    barcelona: {hard: C1, medium: C2, soft: C3, basis: stated, source: mon}
+    montreal: {hard: C4, medium: C5, soft: C6, basis: implied, source: mon}
+    spielberg: {hard: C3, medium: C4, soft: C5, basis: stated, source: spi}
+    silverstone: {hard: C2, medium: C3, soft: C4, basis: stated, source: spi}
+    spa: {hard: C1, medium: C3, soft: C4, basis: stated, source: spi}
+    hungaroring: {hard: C3, medium: C4, soft: C5, basis: stated, source: spi}
+    zandvoort: {hard: C2, medium: C3, soft: C4, basis: stated, source: speed}
+    baku: {hard: C4, medium: C5, soft: C6, basis: stated, source: speed}
+    lusail: {hard: C1, medium: C2, soft: C3, basis: implied, source: speed}
+    austin: {hard: C1, medium: C3, soft: C4, basis: implied, source: aus26}
+    mexico-city: {hard: C2, medium: C4, soft: C5, basis: stated, source: mex25}
+  2026:
+    albert-park: {hard: C3, medium: C4, soft: C5, basis: implied, source: pit}
+    shanghai: {hard: C2, medium: C3, soft: C4, basis: implied, source: pit}
+    suzuka: {hard: C1, medium: C2, soft: C3, basis: implied, source: pit}
+    zandvoort: {hard: C2, medium: C3, soft: C4, basis: implied, source: zan}
+    madrid: {hard: C2, medium: C3, soft: C4, basis: implied, source: zan}
+    monza: {hard: C3, medium: C4, soft: C5, basis: implied, source: zan}
+    austin: {hard: C2, medium: C3, soft: C4, basis: stated, source: aus26}
+    lusail: {hard: C1, medium: C2, soft: C3, basis: implied, source: tyre}
+    las-vegas: {hard: C3, medium: C4, soft: C5, basis: implied, source: tyre}
+    yas-marina: {hard: C3, medium: C4, soft: C5, basis: implied, source: tyre}

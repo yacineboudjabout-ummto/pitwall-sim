@@ -1,0 +1,36 @@
+# Races explained in docs/VALIDATION.md. Tables come from the backtest, only the text is written
+# by hand. Check it against the tables when results change.
+- race: 2025-suzuka
+  driver: VER
+  title: the engine was wrong, because the track had changed
+  text: |
+    A large part of Suzuka was resurfaced before this race
+    ([Formula 1](https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2025-japanese-grand-prix.5dxDtDqIkRerswA1JSKpDC)).
+    McLaren's team principal said afterwards: "It is now a very low degradation circuit"
+    ([ESPN](https://africa.espn.com/f1/story/_/id/44568617/japanese-gp-was-further-evidence-formula-1-overtaking-problem)).
+    The engine only knew the old surface, expected heavy wear and planned two stops. Verstappen
+    stopped once and won. Even one stop at half distance was a better plan than the engine's.
+
+    **Lesson:** the model believes that a circuit stays the same. Teams read the news.
+- race: 2025-lusail
+  driver: ANT
+  title: the engine was wrong, because its rule was one lap too strict
+  text: |
+    A Safety Car came out on lap 7, in a race where no set of tyres could do more than 25 laps.
+    Sixteen of twenty cars stopped at once, Antonelli and the winner Verstappen among them. The
+    engine's plans carry a rule to stop under a Safety Car, but only on tyres that have done 8 laps.
+    These had done 7, so its plan would have stayed out.
+
+    **Lesson:** a fixed threshold is a poor stand-in for judgement. The threshold has been left as
+    it was, so that the results above are not tuned on the race that exposed it.
+- race: 2024-miami
+  driver: NOR
+  title: the judge was wrong
+  text: |
+    The simulator rates the engine's plan three places better than Norris's own. Norris won. He
+    stopped on lap 29, on the second lap of a Safety Car, and kept the lead. In the simulator the
+    field has closed up behind the Safety Car by then, and a stop costs many places. The real result
+    suggests that the queue had not formed yet.
+
+    **Lesson:** this is the central limitation at work. When the simulator says that a plan beats
+    the team's, the simulator may be the one that is mistaken.

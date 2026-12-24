@@ -1,0 +1,20 @@
+name: Race data is wrong
+description: A stint, stop, tyre or Safety Car that does not match the race
+labels: [data]
+body:
+  - type: input
+    id: race
+    attributes: { label: Race, placeholder: 2025-monza }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what is right?
+      description: Driver, lap and tyre, please.
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Where can we check it? A link is best.
+    validations: { required: true }

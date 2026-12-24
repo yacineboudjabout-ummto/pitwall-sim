@@ -1,0 +1,42 @@
+# Sporting rules for 2026. Every rule cites the text it was read from.
+season: 2026
+regime: active-aero-2026
+defaults:
+  min_dry_compounds: 2
+  min_tyre_sets: 1
+  dry_sets: 13
+  dry_sets_sprint_weekend: 12
+  red_flag_tyre_change: true
+  pit_lane_speed_kph: 80
+  points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
+  fastest_lap_point: false
+  citations:
+    - rule: min_dry_compounds
+      document: "2026 Regulations Section B, Issue 9"
+      article: "B6.3.6"
+      url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_09_-_2026-10-01.pdf
+    - rule: dry_sets
+      document: "2026 Regulations Section B, Issue 9"
+      article: "B6.3.4"
+      url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_09_-_2026-10-01.pdf
+    - rule: pit_lane_speed_kph
+      document: "2026 Regulations Section B, Issue 9"
+      article: "B1.6.3"
+      url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_09_-_2026-10-01.pdf
+    - rule: points
+      document: "2026 Regulations Section A, Issue 3"
+      article: "A2.2"
+      url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_a_general_provisions_-_iss_03_-_2026-06-25.pdf
+    - rule: red_flag_tyre_change
+      document: "2026 Regulations Section B, Issue 9"
+      article: "B5.14.4"
+      url: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_09_-_2026-10-01.pdf
+events:
+  lusail:
+    max_laps_per_set: 27
+    safety_car_laps_count_towards_max: true
+    citations:
+      - rule: max_laps_per_set
+        document: "Race article, tyre section"
+        url: https://en.wikipedia.org/wiki/2026_Qatar_Grand_Prix
+        primary: false

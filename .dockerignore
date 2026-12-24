@@ -1,0 +1,17 @@
+# Only what the image needs. Race data and secrets must never get in.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!configs
+!backend
+!frontend
+**/__pycache__
+**/node_modules
+frontend/.next
+frontend/out
+frontend/e2e
+frontend/test-results
+frontend/playwright-report
+**/.env*

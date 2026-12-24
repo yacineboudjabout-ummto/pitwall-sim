@@ -1,0 +1,13 @@
+# Invented rules for the synthetic demo race. Season 2000 stands for "not a real season".
+season: 2000
+regime: synthetic
+defaults:
+  min_dry_compounds: 2
+  min_tyre_sets: 1
+  dry_sets: 13
+  dry_sets_sprint_weekend: 12
+  red_flag_tyre_change: true
+  pit_lane_speed_kph: 80
+  points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
+  fastest_lap_point: false
+  citations: []

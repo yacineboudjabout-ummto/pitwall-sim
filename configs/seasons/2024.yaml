@@ -1,0 +1,33 @@
+# Sporting rules for 2024. Every rule cites the text it was read from.
+season: 2024
+regime: ground-effect-2022
+defaults:
+  min_dry_compounds: 2
+  min_tyre_sets: 1
+  dry_sets: 13
+  dry_sets_sprint_weekend: 12
+  red_flag_tyre_change: true
+  pit_lane_speed_kph: 80
+  points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
+  fastest_lap_point: true
+  citations:
+    - rule: min_dry_compounds
+      document: "2024 Sporting Regulations, Issue 7"
+      article: "30.5m"
+      url: https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_7_-_2024-07-31.pdf
+    - rule: dry_sets
+      document: "2024 Sporting Regulations, Issue 7"
+      article: "30.2a"
+      url: https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_7_-_2024-07-31.pdf
+    - rule: pit_lane_speed_kph
+      document: "2024 Sporting Regulations, Issue 7"
+      article: "34.7"
+      url: https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_7_-_2024-07-31.pdf
+    - rule: points
+      document: "2024 Sporting Regulations, Issue 7"
+      article: "6.4"
+      url: https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_7_-_2024-07-31.pdf
+    - rule: red_flag_tyre_change
+      document: "2024 Sporting Regulations, Issue 7"
+      article: "57.4"
+      url: https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_7_-_2024-07-31.pdf

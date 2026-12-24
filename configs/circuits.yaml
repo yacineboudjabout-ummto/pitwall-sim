@@ -1,0 +1,31 @@
+# One entry per circuit, keyed by our own slug. Circuits are never keyed by country: the
+# 2026 Bahrain Grand Prix was held at Sepang.
+# openf1_key: circuit_key in https://api.openf1.org/v1/sessions (read 2026-12-24)
+# jolpica_id: circuitId in https://api.jolpi.ca/ergast/f1/2026/races.json (read 2026-12-24),
+#   except bahrain, jeddah and imola, which had no 2026 race and are still unconfirmed.
+albert-park: {name: Melbourne, openf1_key: 10, jolpica_id: albert_park}
+austin: {name: Austin, openf1_key: 9, jolpica_id: americas}
+bahrain: {name: Sakhir, openf1_key: 63, jolpica_id: bahrain}
+baku: {name: Baku, openf1_key: 144, jolpica_id: baku}
+barcelona: {name: Barcelona, openf1_key: 15, jolpica_id: catalunya}
+hungaroring: {name: Hungaroring, openf1_key: 4, jolpica_id: hungaroring}
+imola: {name: Imola, openf1_key: 6, jolpica_id: imola}
+interlagos: {name: Interlagos, openf1_key: 14, jolpica_id: interlagos}
+jeddah: {name: Jeddah, openf1_key: 149, jolpica_id: jeddah}
+las-vegas: {name: Las Vegas, openf1_key: 152, jolpica_id: vegas}
+lusail: {name: Lusail, openf1_key: 150, jolpica_id: losail}
+madrid: {name: Madrid, openf1_key: 153, jolpica_id: madring}
+mexico-city: {name: Mexico City, openf1_key: 65, jolpica_id: rodriguez}
+miami: {name: Miami, openf1_key: 151, jolpica_id: miami}
+monaco: {name: Monaco, openf1_key: 22, jolpica_id: monaco}
+montreal: {name: Montreal, openf1_key: 23, jolpica_id: villeneuve}
+monza: {name: Monza, openf1_key: 39, jolpica_id: monza}
+sepang: {name: Sepang, openf1_key: 12, jolpica_id: sepang}
+shanghai: {name: Shanghai, openf1_key: 49, jolpica_id: shanghai}
+silverstone: {name: Silverstone, openf1_key: 2, jolpica_id: silverstone}
+singapore: {name: Singapore, openf1_key: 61, jolpica_id: marina_bay}
+spa: {name: Spa-Francorchamps, openf1_key: 7, jolpica_id: spa}
+spielberg: {name: Spielberg, openf1_key: 19, jolpica_id: red_bull_ring}
+suzuka: {name: Suzuka, openf1_key: 46, jolpica_id: suzuka}
+yas-marina: {name: Yas Marina, openf1_key: 70, jolpica_id: yas_marina}
+zandvoort: {name: Zandvoort, openf1_key: 55, jolpica_id: zandvoort}

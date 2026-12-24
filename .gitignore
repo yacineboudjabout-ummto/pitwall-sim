@@ -1,0 +1,19 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+node_modules/
+.next/
+# Downloaded race data is never committed; see docs/SOURCES.md
+/data/
+/.probe/
+/frontend/out/
+/frontend/next-env.d.ts
+*.tsbuildinfo
+/frontend/test-results/
+/frontend/playwright-report/
+.claude/

@@ -1,0 +1,13 @@
+services:
+  pitwall:
+    build: .
+    image: pitwall
+    ports:
+      # This computer only: the API has no login.
+      - "127.0.0.1:${PITWALL_PORT:-8000}:8000"
+    volumes:
+      - pitwall-data:/data
+    restart: unless-stopped
+
+volumes:
+  pitwall-data:

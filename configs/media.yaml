@@ -1,0 +1,800 @@
+# Photographs shown by the dashboard. `pitwall media fetch` downloads them from Wikimedia Commons into
+# the data folder. No picture is in this repository.
+#
+# Checked by opening every picture on 2026-12-24. What was checked, and how:
+#   car       the livery, and the chassis named by the file or its Wikipedia article
+#   circuit   the place, against the file's description
+#   driver    the name in the file's title and description, its use at the top of that driver's Wikipedia
+#             article (Lewis Hamilton: the category of his 2025 pictures), and the team clothing. Nobody
+#             was recognised by their face alone.
+# `sha1` ties each entry to the file that was seen. A file that changed on Commons is not used.
+# `crop` is the square around the head: left, top and side, as shares of the picture's width.
+#
+# No good free picture was found for the Alfa Romeo C43 of 2023, and for the circuits of Madrid, Jeddah
+# and Interlagos. For the last two there were candidates whose licence looked doubtful.
+driver:
+  fernando-alonso:
+    shows: Fernando Alonso
+    file: Alonso-68 (24710447098).jpg
+    author: United Autosports
+    licence: CC BY-SA 2.0
+    licence_url: https://creativecommons.org/licenses/by-sa/2.0
+    page: https://commons.wikimedia.org/wiki/File:Alonso-68_(24710447098).jpg
+    sha1: 3270c92e98072a21bc55a85b725a39643a3ab88a
+    crop: [0.146, 0.047, 0.731]
+  lewis-hamilton:
+    shows: Lewis Hamilton
+    file: 2025 Japan GP - Ferrari - Lewis Hamilton - Fanzone Stage (cropped).jpg
+    author: Liauzh
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Ferrari_-_Lewis_Hamilton_-_Fanzone_Stage_(cropped).jpg
+    sha1: 28e6326a10bf23322b98c851c2316069c1ab5f3a
+    crop: [0.186, 0.034, 0.746]
+  nico-hulkenberg:
+    shows: Nico Hulkenberg
+    file: 2019 Formula One tests Barcelona, Hulkenberg (40287128313).jpg
+    author: Marc Alvarado
+    licence: CC BY-SA 2.0
+    licence_url: https://creativecommons.org/licenses/by-sa/2.0
+    page: https://commons.wikimedia.org/wiki/File:2019_Formula_One_tests_Barcelona,_Hulkenberg_(40287128313).jpg
+    sha1: 48f6410c0f8ab8f0589dd65e872e13e2504daaf3
+    crop: [0.232, 0.0, 0.763]
+  daniel-ricciardo:
+    shows: Daniel Ricciardo
+    file: Daniel Ricciardo January 2024.jpg
+    author: DaHuzyBru
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Daniel_Ricciardo_January_2024.jpg
+    sha1: ab86ea8da953f28b906312ec49b812ec23b2b189
+    crop: [0.208, 0.0, 0.755]
+  sergio-perez:
+    shows: Sergio Perez
+    file: Sergio Pérez 2019 (cropped).jpg
+    author: XaviYuahanda
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Sergio_P%C3%A9rez_2019_(cropped).jpg
+    sha1: 3bdefd25ab95f673308cb6bebefc0e566d56572a
+    crop: [0.208, 0.0, 0.755]
+  valtteri-bottas:
+    shows: Valtteri Bottas
+    file: Valtteri Bottas at the 2026 Adelaide Motorsport Festival (028A7556).jpg
+    author: Yu Chu Chin
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Valtteri_Bottas_at_the_2026_Adelaide_Motorsport_Festival_(028A7556).jpg
+    sha1: d01de79708728c6b1e3c2909fb1219b58795eb97
+    crop: [0.012, 0.088, 0.982]
+  kevin-magnussen:
+    shows: Kevin Magnussen
+    file: Kevin Magnussen, 2019 Formula One Tests Barcelona (cropped).jpg
+    author: Marc Alvarado
+    licence: CC BY-SA 2.0
+    licence_url: https://creativecommons.org/licenses/by-sa/2.0
+    page: https://commons.wikimedia.org/wiki/File:Kevin_Magnussen,_2019_Formula_One_Tests_Barcelona_(cropped).jpg
+    sha1: 2fe6c1bc6860cb852f3c1932e54808bed59f3928
+    crop: [0.012, 0.03, 0.964]
+  carlos-sainz:
+    shows: Carlos Sainz
+    file: Carlos Sainz at the 83rd Venice FILM festival-9 (cropped).jpg
+    author: LucaFazPhoto
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Carlos_Sainz_at_the_83rd_Venice_FILM_festival-9_(cropped).jpg
+    sha1: 2ab1ef9b065e9cf6c4275317705299766556d2a6
+    crop: [0.179, 0.077, 0.74]
+  nyck-de-vries:
+    shows: Nyck de Vries
+    file: TGR Nyck de Vries 240908.jpg
+    author: NickeldimeC
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:TGR_Nyck_de_Vries_240908.jpg
+    sha1: 20c299ec8f2c8ef6d9b059a5b8d96b8e72b5581f
+    crop: [0.0, 0.026, 0.744]
+  ryo-hirakawa:
+    shows: Ryo Hirakawa
+    file: Ryo Hirakawa 2024 WEC Fuji 3.jpg
+    author: Morio
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Ryo_Hirakawa_2024_WEC_Fuji_3.jpg
+    sha1: f529cd19c10564190998e756d80588a6a4946e5a
+    crop: [0.088, 0.0, 0.848]
+  esteban-ocon:
+    shows: Esteban Ocon
+    file: Esteban Ocon 2024 Suzuka (cropped).jpg
+    author: Rrtb505050
+    licence: CC0
+    licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    page: https://commons.wikimedia.org/wiki/File:Esteban_Ocon_2024_Suzuka_(cropped).jpg
+    sha1: 9db1cb5f29e129484d6e06c5e42fe2e2ec039f80
+    crop: [0.195, 0.0, 0.683]
+  pierre-gasly:
+    shows: Pierre Gasly
+    file: Pierre Gasly 2017 Malaysia.jpg
+    author: Morio
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Pierre_Gasly_2017_Malaysia.jpg
+    sha1: 341e7794a1dd689f5eb78a371212fd17171e06fa
+    crop: [0.156, 0.0, 0.729]
+  alexander-albon:
+    shows: Alexander Albon
+    file: Alex Albon at the Melbourne Walk during the 2026 Australian Grand Prix (028A8626) (cropped).jpg
+    author: Yu Chu Chin
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Alex_Albon_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8626)_(cropped).jpg
+    sha1: 5104a1b397a4de9be0821d934da37d5ac4a62328
+    crop: [0.115, 0.052, 0.781]
+  max-verstappen:
+    shows: Max Verstappen
+    file: 2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3973 by Stepro (medium crop).jpg
+    author: Steffen Prößdorf
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_(medium_crop).jpg
+    sha1: d9cf0d28539a73c55f337b39d0d4452efc0ede42
+    crop: [0.216, 0.0, 0.67]
+  lance-stroll:
+    shows: Lance Stroll
+    file: 2025 Japan GP - Aston Martin - Lance Stroll - Fanzone Stage (cropped).jpg
+    author: Liauzh
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Aston_Martin_-_Lance_Stroll_-_Fanzone_Stage_(cropped).jpg
+    sha1: 6c132b3e23221f13d7369ca28e20033513684e45
+    crop: [0.236, 0.0, 0.616]
+  george-russell:
+    shows: George Russell
+    file: KingsLeonSilverstne040724 (28 of 112) (53838006028) (cropped).jpg
+    author: Raph_PH
+    licence: CC BY 2.0
+    licence_url: https://creativecommons.org/licenses/by/2.0
+    page: https://commons.wikimedia.org/wiki/File:KingsLeonSilverstne040724_(28_of_112)_(53838006028)_(cropped).jpg
+    sha1: 82f78e6349bf07e38b3f2be44b82942e44b12c15
+    crop: [0.211, 0.0, 0.634]
+  charles-leclerc:
+    shows: Charles Leclerc
+    file: Charles Leclerc at the 2026 Cannes Film Festival (cropped).jpg
+    author: Gabriel Hutchinson
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Charles_Leclerc_at_the_2026_Cannes_Film_Festival_(cropped).jpg
+    sha1: aa96c684d29dfbe8ed09e0f37f693ae6198dfc04
+    crop: [0.115, 0.026, 0.807]
+  zhou-guanyu:
+    shows: Zhou Guanyu
+    file: Zhou Guanyu at the Melbourne Walk during the 2026 Australian Grand Prix (028A7999).jpg
+    author: Yu Chu Chin
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Zhou_Guanyu_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A7999).jpg
+    sha1: 684c802fb247cf6cc2a76103b8d51ffbc759b55d
+    crop: [0.0, 0.0, 1.0]
+  lando-norris:
+    shows: Lando Norris
+    file: 2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3968 by Stepro (cropped2).jpg
+    author: 'Original: Steffen Prößdorf; Derivative work: Mb2437'
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3968_by_Stepro_(cropped2).jpg
+    sha1: 543a3a14f578874c61abd7d57dbdc5c996d5556e
+    crop: [0.183, 0.0, 0.625]
+  liam-lawson:
+    shows: Liam Lawson
+    file: Liam Lawson at the Red Bull Fan Zone – Crown Riverwalk, Melbourne (028A7795).jpg
+    author: Yu Chu Chin
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Liam_Lawson_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk,_Melbourne_(028A7795).jpg
+    sha1: 01bb9805c4f7ad8dd859328c542cd0678624f6c8
+    crop: [0.029, 0.0, 0.965]
+  oscar-piastri:
+    shows: Oscar Piastri
+    file: 2026 Chinese GP - Oscar Piastri (cropped) (cropped).jpg
+    author: Liauzh
+    licence: CC BY 4.0
+    licence_url: https://creativecommons.org/licenses/by/4.0
+    page: https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Oscar_Piastri_(cropped)_(cropped).jpg
+    sha1: d0fb18d8f6daa6b5bdecc021af36cf1cd21dd433
+    crop: [0.13, 0.026, 0.677]
+  yuki-tsunoda:
+    shows: Yuki Tsunoda
+    file: Yuki Tsunoda at the Melbourne Walk during the 2026 Australian Grand Prix (028A8096).jpg
+    author: Yu Chu Chin
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Yuki_Tsunoda_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8096).jpg
+    sha1: 37354f225ee8d9075537a98495426c1be529ad7d
+    crop: [0.0, 0.07, 0.965]
+  logan-sargeant:
+    shows: Logan Sargeant
+    file: Logan Sargeant NYC (cropped).jpg
+    author: JazzyJoeyD
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Logan_Sargeant_NYC_(cropped).jpg
+    sha1: 115bccc8ee20b568fb42cdfe3703bf134d4df9dd
+    crop: [0.115, 0.0, 0.619]
+  jack-doohan:
+    shows: Jack Doohan
+    file: Jack Doohan 2023.jpg
+    author: Byxelized
+    licence: CC0
+    licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    page: https://commons.wikimedia.org/wiki/File:Jack_Doohan_2023.jpg
+    sha1: e2a32e33ffe2f31139bdcaaa395fb74faef3d1d5
+    crop: [0.065, 0.0, 0.877]
+  franco-colapinto:
+    shows: Franco Colapinto
+    file: Franco Colapinto at the Melbourne Walk during the 2026 Australian Grand Prix (028A8698) cropped.jpg
+    author: Yu Chu Chin
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Franco_Colapinto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8698)_cropped.jpg
+    sha1: 402b0e7cd60d8f8a31d99bfe179640c0f24832fc
+    crop: [0.029, 0.029, 0.936]
+  isack-hadjar:
+    shows: Isack Hadjar
+    file: Isack Hadjar at the Melbourne Walk during the 2026 Australian Grand Prix (028A8753) (cropped).jpg
+    author: Yu Chu Chin
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Isack_Hadjar_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8753)_(cropped).jpg
+    sha1: 958593f6f55e6f146d4110e56f9150f6d9942607
+    crop: [0.079, 0.0, 0.789]
+  gabriel-bortoleto:
+    shows: Gabriel Bortoleto
+    file: Gabriel Bortoleto at the Melbourne Walk during the 2026 Australian Grand Prix (028A8581) cropped.jpg
+    author: Yu Chu Chin
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Gabriel_Bortoleto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8581)_cropped.jpg
+    sha1: 8645e72e96c1170aaaf372e8aec44bdbe8b08009
+    crop: [0.099, 0.088, 0.877]
+  oliver-bearman:
+    shows: Oliver Bearman
+    file: 2025 Japan GP - Haas - Oliver Bearman - Thursday (cropped).jpg
+    author: Liauzh
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Haas_-_Oliver_Bearman_-_Thursday_(cropped).jpg
+    sha1: c8c1a02fae4e8219365a33251d62653af6bc6f07
+    crop: [0.121, 0.0, 0.818]
+  kimi-antonelli:
+    shows: Kimi Antonelli
+    file: 2026-08-23 Motorsport, Formel 1, Großer Preis der Niederlande 2026 STP 3010 (cropped2).jpg
+    author: Steffen Prößdorf
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2026-08-23_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_3010_(cropped2).jpg
+    sha1: 9034321c266386a859812f73d373ef21d2e6deca
+    crop: [0.166, 0.0, 0.746]
+  rafael-camara:
+    shows: Rafael Camara
+    file: Rafael Câmara in 2022.jpg
+    author: KVYTICAL
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Rafael_C%C3%A2mara_in_2022.jpg
+    sha1: a7485d3acc553606c456e8fdc2caa02db25f540d
+    crop: [0.112, 0.0, 0.826]
+  arvid-lindblad:
+    shows: Arvid Lindblad
+    file: Arvid Lindblad at the Red Bull Fan Zone – Crown Riverwalk, Melbourne (028A7869) (cropped).jpg
+    author: Yu Chu Chin
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Arvid_Lindblad_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk,_Melbourne_(028A7869)_(cropped).jpg
+    sha1: 8e4a8eb9205832bc0128459cb725aa301da9f8b1
+    crop: [0.055, 0.0, 0.852]
+car:
+  2023-alphatauri:
+    shows: AlphaTauri AT04 (2023)
+    file: FIA F1 Austria 2023 Nr. 22 (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._22_(1).jpg
+    sha1: aac865cde520b07eb729d91c0469854e5a89480a
+  2023-alpine:
+    shows: Alpine A523 (2023)
+    file: FIA F1 Austria 2023 Nr. 10 (2) (cropped).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._10_(2)_(cropped).jpg
+    sha1: 202bb172d11437de8c31dbe1c5639ab6f34746df
+  2023-aston-martin:
+    shows: Aston Martin AMR23 (2023)
+    file: FIA F1 Austria 2023 Nr. 14 (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._14_(1).jpg
+    sha1: f0d2d581d1892a02f53b609b41924aa722a164e2
+  2023-ferrari:
+    shows: Ferrari SF-23 (2023)
+    file: FIA F1 Austria 2023 Nr. 55 (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._55_(1).jpg
+    sha1: ee78bdbd56f91f1a0d41c30f523f0652af494525
+  2023-haas-f1-team:
+    shows: Haas VF-23 (2023)
+    file: FIA F1 Austria 2023 Nr. 27 (2).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._27_(2).jpg
+    sha1: f4b05bd90f798cbe1483ccc09349d717557617fa
+  2023-mclaren:
+    shows: McLaren MCL60 (2023)
+    file: FIA F1 Austria 2023 Nr. 81 (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._81_(1).jpg
+    sha1: c3bd7f9f548607fa5cd728944168e2386c0f1571
+  2023-mercedes:
+    shows: Mercedes W14 (2023)
+    file: FIA F1 Austria 2023 Nr. 44 (2).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._44_(2).jpg
+    sha1: 1d7d74b048166da392a141cb3738afbff441dbf4
+  2023-red-bull-racing:
+    shows: Red Bull RB19 (2023)
+    file: FIA F1 Austria 2023 Nr. 1 (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._1_(1).jpg
+    sha1: a6cc3ea65ecd822b5e4539da63148317c0aca9f4
+  2023-williams:
+    shows: Williams FW45 (2023)
+    file: FIA F1 Austria 2023 Nr. 23 (2).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._23_(2).jpg
+    sha1: c836cddb9274b6a8bfa2bd7e0aadc026ee968603
+  2024-alpine:
+    shows: Alpine A524 (2024)
+    file: 2024-08-24 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3307 by Stepro.jpg
+    author: Steffen Prößdorf
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2024-08-24_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3307_by_Stepro.jpg
+    sha1: 1acd1acd7ea81de33b17a8c67639c63b13832f11
+  2024-aston-martin:
+    shows: Aston Martin AMR24 (2024)
+    file: 2024-08-24 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3318 by Stepro.jpg
+    author: Steffen Prößdorf
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2024-08-24_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3318_by_Stepro.jpg
+    sha1: e68db60fcd670e64c89d21488b5013428b59fc60
+  2024-ferrari:
+    shows: Ferrari SF-24 (2024)
+    file: FIA F1 Austria 2024 Nr. 16 Leclerc.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2024_Nr._16_Leclerc.jpg
+    sha1: f9f9e3d5f8cc83ce69c6835c53f2cb03abddb619
+  2024-haas-f1-team:
+    shows: Haas VF-24 (2024)
+    file: 2024-08-24 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3347 by Stepro.jpg
+    author: Steffen Prößdorf
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2024-08-24_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3347_by_Stepro.jpg
+    sha1: 77b31fba909edb3185765019e41df90a8afc678a
+  2024-kick-sauber:
+    shows: Kick Sauber C44 (2024)
+    file: 2024-08-24 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3314 by Stepro.jpg
+    author: Steffen Prößdorf
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2024-08-24_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3314_by_Stepro.jpg
+    sha1: 8e559391a79ca083f81d04d6fbcb4e3815862135
+  2024-mclaren:
+    shows: McLaren MCL38 (2024)
+    file: McLaren MCL38.jpg
+    author: Liauzh
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:McLaren_MCL38.jpg
+    sha1: 7368298673e14acf2ef584bc2de214d59045f661
+  2024-mercedes:
+    shows: Mercedes W15 (2024)
+    file: 2024-08-24 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3375 by Stepro (cropped).jpg
+    author: Steffen Prößdorf
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2024-08-24_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3375_by_Stepro_(cropped).jpg
+    sha1: 47b4161ca79c4924190227a8cd0127ac5460b52b
+  2024-rb:
+    shows: RB VCARB 01 (2024)
+    file: 2024-08-24 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3299 by Stepro (cropped).jpg
+    author: Steffen Prößdorf
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2024-08-24_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3299_by_Stepro_(cropped).jpg
+    sha1: ff7ea779589e9f615029b06b96dd46be3c150255
+  2024-red-bull-racing:
+    shows: Red Bull RB20 (2024)
+    file: Max Verstappen 2024 Chinese GP.jpg
+    author: Liauzh
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Max_Verstappen_2024_Chinese_GP.jpg
+    sha1: 4a20dea9dc7ec149cad2ee6467ca1b915a64af15
+  2024-williams:
+    shows: Williams FW46 (2024)
+    file: FIA F1 Austria 2024 Nr. 23 Albon.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2024_Nr._23_Albon.jpg
+    sha1: ca621285ceb61c0d93b636c9bbd2ff05955f623b
+  2025-alpine:
+    shows: Alpine A525 (2025)
+    file: FIA F1 Austria 2025 Nr. 10 Gasly.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._10_Gasly.jpg
+    sha1: a77fb302a3b2bb7206608f86a21d5e97b7a30acb
+  2025-aston-martin:
+    shows: Aston Martin AMR25 (2025)
+    file: FIA F1 Austria 2025 Nr. 14 Alonso.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._14_Alonso.jpg
+    sha1: a993340af42478c90a6ce2f5b3b82c9e0653c68b
+  2025-ferrari:
+    shows: Ferrari SF-25 (2025)
+    file: FIA F1 Austria 2025 Nr. 16 Leclerc.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._16_Leclerc.jpg
+    sha1: da2452e0da758a4dce28ff27f03b5912ef241f59
+  2025-haas-f1-team:
+    shows: Haas VF-25 (2025)
+    file: FIA F1 Austria 2025 Nr. 87 Bearman.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._87_Bearman.jpg
+    sha1: f995e051ec7315ff350e87caa700b22eb98b34fb
+  2025-kick-sauber:
+    shows: Kick Sauber C45 (2025)
+    file: FIA F1 Austria 2025 Nr. 27 Hülkenberg.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._27_H%C3%BClkenberg.jpg
+    sha1: e2603de3dda79a5060eee3f3a0be05aef263dd03
+  2025-mclaren:
+    shows: McLaren MCL39 (2025)
+    file: FIA F1 Austria 2025 Nr. 89 Dunne.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._89_Dunne.jpg
+    sha1: 4eba23077d5a91ddf7786c5b1263bcd7165e8b4c
+  2025-mercedes:
+    shows: Mercedes W16 (2025)
+    file: FIA F1 Austria 2025 Nr. 12 Antonelli.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._12_Antonelli.jpg
+    sha1: 2f3ec053110c5333fbf4ff72b37fb19874a4a7e1
+  2025-racing-bulls:
+    shows: Racing Bulls VCARB 02 (2025)
+    file: FIA F1 Austria 2025 Nr. 30 Lawson.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._30_Lawson.jpg
+    sha1: 0bbf611e8485afc7945ab65092a76b757bb2379f
+  2025-red-bull-racing:
+    shows: Red Bull RB21 (2025)
+    file: FIA F1 Austria 2025 Nr. 1 Verstappen.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._1_Verstappen.jpg
+    sha1: 220f5445bf22281d273367651ec5bb3c1c9e8729
+  2025-williams:
+    shows: Williams FW47 (2025)
+    file: FIA F1 Austria 2025 Nr. 23 Albon.jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._23_Albon.jpg
+    sha1: fb4dd0c97859be07afed552be953a49ce55aa30d
+  2026-alpine:
+    shows: Alpine A526 (2026)
+    file: FIA F1 Austria 2026 Nr. 10 Gasly (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._10_Gasly_(1).jpg
+    sha1: cc37f3bfdbe331d184c4b54b7dec8de4d6a5feff
+  2026-aston-martin:
+    shows: Aston Martin AMR26 (2026)
+    file: FIA F1 Austria 2026 Nr. 14 Alonso (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._14_Alonso_(1).jpg
+    sha1: 4aba50919e1beae4e5db19cd293d88240af44a3b
+  2026-audi:
+    shows: Audi R26 (2026)
+    file: FIA F1 Austria 2026 Nr. 27 Hülkenberg (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._27_H%C3%BClkenberg_(1).jpg
+    sha1: a662fd09a75f0fa5acf261ab4c8b5fee0c9f9d2a
+  2026-cadillac:
+    shows: Cadillac MAC-26 (2026)
+    file: FIA F1 Austria 2026 Nr. 11 Perez (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._11_Perez_(1).jpg
+    sha1: 92911a136e6e6acb86d389d217b16bd7c64fb4c4
+  2026-ferrari:
+    shows: Ferrari SF-26 (2026)
+    file: FIA F1 Austria 2026 Nr. 44 Hamilton (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._44_Hamilton_(1).jpg
+    sha1: d76a97336ea48f06c802d79230237637661645cb
+  2026-haas-f1-team:
+    shows: Haas VF-26 (2026)
+    file: FIA F1 Austria 2026 Nr. 87 Bearman (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._87_Bearman_(1).jpg
+    sha1: 86d49b22ec3a67af02ebaa1955f2d2e879ae9fe8
+  2026-mclaren:
+    shows: McLaren MCL40 (2026)
+    file: FIA F1 Austria 2026 Nr. 1 Norris (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._1_Norris_(1).jpg
+    sha1: 34cd1f37ea7c8377919f4205e8d9afee693555c8
+  2026-mercedes:
+    shows: Mercedes W17 (2026)
+    file: FIA F1 Austria 2026 Nr. 12 Antonelli (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._12_Antonelli_(1).jpg
+    sha1: c59993432925c4f6ad21b1485125fe47a371abf2
+  2026-racing-bulls:
+    shows: Racing Bulls VCARB 03 (2026)
+    file: FIA F1 Austria 2026 Nr. 41 Lindblad (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._41_Lindblad_(1).jpg
+    sha1: fd04325aef7c21393cf0ab6f5883ad0ada541d02
+  2026-red-bull-racing:
+    shows: Red Bull RB22 (2026)
+    file: FIA F1 Austria 2026 Nr. 3 Verstappen (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._3_Verstappen_(1).jpg
+    sha1: fe327785feb5c1c5879434ca0db0667bcb79f28e
+  2026-williams:
+    shows: Williams FW48 (2026)
+    file: FIA F1 Austria 2026 Nr. 23 Albon (1).jpg
+    author: Lukas Raich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._23_Albon_(1).jpg
+    sha1: 36f287a78a1188734d58bed9c37648b7eeff2396
+circuit:
+  albert-park:
+    shows: Albert Park, main straight
+    file: Albert Park circuit main straight, pictured from above teams' garages in 2022.jpg
+    author: AllAussieTraveller
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Albert_Park_circuit_main_straight,_pictured_from_above_teams%27_garages_in_2022.jpg
+    sha1: 256ab2624d84c05a12d9fa40d6d723630ba1486e
+  austin:
+    shows: Circuit of the Americas
+    file: 2018 US Grand Prix at the Circuit of the Americas.jpg
+    author: HoverVan
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:2018_US_Grand_Prix_at_the_Circuit_of_the_Americas.jpg
+    sha1: 0116605bc7ed8d64d7d3aeda9a3b6e039e0cc151
+  bahrain:
+    shows: Bahrain International Circuit
+    file: Bahrain International Circuit back straight.jpg
+    author: Derek Morrison from Kuwait, Kuwait
+    licence: CC BY 2.0
+    licence_url: https://creativecommons.org/licenses/by/2.0
+    page: https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg
+    sha1: f2bb06aad2c0c934e0cac0c777bbce7b8d61298b
+  baku:
+    shows: Baku City Circuit from orbit
+    file: Baku City Circuit, April 9, 2018 SkySat.jpg
+    author: Planet Labs, Inc.
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Baku_City_Circuit,_April_9,_2018_SkySat.jpg
+    sha1: 219617c6e547cbb94f194a476b0db2f582f27c09
+  barcelona:
+    shows: Circuit de Barcelona-Catalunya
+    file: Curvas 1-6 de Circuit de Barcelona-Catalunya Montmeló (2023).jpg
+    author: Wilnel José Verdú Guerrero
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Curvas_1-6_de_Circuit_de_Barcelona-Catalunya_Montmel%C3%B3_(2023).jpg
+    sha1: ec36f0471fd9b6b05502994da66e7b35109ccd0f
+  hungaroring:
+    shows: Hungaroring from orbit
+    file: Hungaroring, April 28, 2018 SkySat (cropped).jpg
+    author: Planet Labs, Inc.
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Hungaroring,_April_28,_2018_SkySat_(cropped).jpg
+    sha1: 602c09e8070b2e24716a619913fd2ac3afac0bfb
+  imola:
+    shows: Imola
+    file: Autodromo aerea poster.jpg
+    author: Marpol
+    licence: Public domain
+    licence_url: null
+    page: https://commons.wikimedia.org/wiki/File:Autodromo_aerea_poster.jpg
+    sha1: 77b47092555aba6623eb7fe544afd33bc8de746c
+  las-vegas:
+    shows: Las Vegas Strip Circuit
+    file: 2024 Las Vegas Grand Prix at the Sphere - Saturday, November 23, Orbi.jpg
+    author: Nascar9919
+    licence: CC BY 4.0
+    licence_url: https://creativecommons.org/licenses/by/4.0
+    page: https://commons.wikimedia.org/wiki/File:2024_Las_Vegas_Grand_Prix_at_the_Sphere_-_Saturday,_November_23,_Orbi.jpg
+    sha1: e287741900f9e597fe0b3b5c54188456d9786415
+  lusail:
+    shows: Lusail International Circuit
+    file: Qatar MotoGP 2010.jpg
+    author: daly3d abd from Qatar, Doha
+    licence: CC BY 2.0
+    licence_url: https://creativecommons.org/licenses/by/2.0
+    page: https://commons.wikimedia.org/wiki/File:Qatar_MotoGP_2010.jpg
+    sha1: 39961890adfdad2762ae8a4458009e83e1fbb8f8
+  mexico-city:
+    shows: Autódromo Hermanos Rodríguez from orbit
+    file: Autódromo Hermanos Rodríguez, June 4, 2018 SkySat (cropped).jpg
+    author: Planet Labs, Inc.
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez,_June_4,_2018_SkySat_(cropped).jpg
+    sha1: fc24b68c3bd35ba731d35e485c4198765b354317
+  miami:
+    shows: Miami International Autodrome
+    file: Miami Grand Prix startfinish.jpg
+    author: Bassfish22
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Miami_Grand_Prix_startfinish.jpg
+    sha1: 8aac7161ddd371c82108023a22a6685698cf11d7
+  monaco:
+    shows: Monaco, the hairpin
+    file: Epingle Monaco.jpg
+    author: Aimelaime at French Wikipedia
+    licence: Public domain
+    licence_url: null
+    page: https://commons.wikimedia.org/wiki/File:Epingle_Monaco.jpg
+    sha1: 86579a14ca1bb78d627ff65cd23d7e96ba511206
+  montreal:
+    shows: Circuit Gilles Villeneuve, the hairpin
+    file: Circuit Gilles Villeneuve Hairpin.jpg
+    author: magicfab
+    licence: CC BY 2.0
+    licence_url: https://creativecommons.org/licenses/by/2.0
+    page: https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_Hairpin.jpg
+    sha1: ed1931b92f2f07d3a42034b098eb158b41b2ea65
+  monza:
+    shows: Monza, main straight
+    file: Autodromo Monza.jpg
+    author: Luca Ulk
+    licence: CC BY-SA 3.0
+    licence_url: http://creativecommons.org/licenses/by-sa/3.0/
+    page: https://commons.wikimedia.org/wiki/File:Autodromo_Monza.jpg
+    sha1: 72f7c2b7fb7b0879fd2549e3ca94d77ea33e35db
+  sepang:
+    shows: Sepang International Circuit
+    file: Sepang International Circuit 1.JPG
+    author: Leminhel
+    licence: CC BY-SA 3.0
+    licence_url: https://creativecommons.org/licenses/by-sa/3.0
+    page: https://commons.wikimedia.org/wiki/File:Sepang_International_Circuit_1.JPG
+    sha1: 101dc19c59092e7ad76fae1e37973548054c8059
+  shanghai:
+    shows: Shanghai International Circuit
+    file: Hamilton China 2008.jpg
+    author: P
+    licence: CC BY 2.0
+    licence_url: https://creativecommons.org/licenses/by/2.0
+    page: https://commons.wikimedia.org/wiki/File:Hamilton_China_2008.jpg
+    sha1: 9c20f1afa91829cf3e35422387cadb3f2d7c843b
+  silverstone:
+    shows: Silverstone from orbit
+    file: Silverstone Circuit, July 2, 2018 SkySat (cropped).jpg
+    author: Planet Labs, Inc.
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Silverstone_Circuit,_July_2,_2018_SkySat_(cropped).jpg
+    sha1: fe96f2ba230f7470d8bd64c77c3558836fdcb4c3
+  singapore:
+    shows: Marina Bay Street Circuit
+    file: Singapore (SG), View from Marina Bay Sands, Singapore Flyer -- 2019 -- 4720.jpg
+    author: Dietmar Rabich
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Singapore_(SG),_View_from_Marina_Bay_Sands,_Singapore_Flyer_--_2019_--_4720.jpg
+    sha1: b9f1ebf82bbc9c8e01f06eaaff3d78e2956fa200
+  spa:
+    shows: Spa-Francorchamps
+    file: Francorchamps01.jpg
+    author: Srtxg
+    licence: Public domain
+    licence_url: null
+    page: https://commons.wikimedia.org/wiki/File:Francorchamps01.jpg
+    sha1: 9afa8377740eef5ce85abcd3366468225cac5511
+  spielberg:
+    shows: Red Bull Ring
+    file: Luftaufnahme (c)Red Bull Ring.jpg
+    author: Vanessa Machelett
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    page: https://commons.wikimedia.org/wiki/File:Luftaufnahme_(c)Red_Bull_Ring.jpg
+    sha1: 888bb7e70c097cc25e0cc8cd53e4c9897e89ac1e
+  suzuka:
+    shows: Suzuka Circuit
+    file: Suzuka Circuit 2006.jpg
+    author: shiraga from Osaka, JAPAN
+    licence: CC BY 2.0
+    licence_url: https://creativecommons.org/licenses/by/2.0
+    page: https://commons.wikimedia.org/wiki/File:Suzuka_Circuit_2006.jpg
+    sha1: 3828a35296d8c404e94b25a884dbcaecca6ad3e4
+  yas-marina:
+    shows: Yas Marina Circuit
+    file: YasMarina1.jpeg
+    author: Pi3.124
+    licence: CC BY-SA 3.0
+    licence_url: https://creativecommons.org/licenses/by-sa/3.0
+    page: https://commons.wikimedia.org/wiki/File:YasMarina1.jpeg
+    sha1: dea6b8d27a36ff057a62b2cda5621efb6caf5280
+  zandvoort:
+    shows: Circuit Zandvoort
+    file: Circuit Zandvoort motorsport race track in the Netherlands (46940292845).jpg
+    author: dronepicr
+    licence: CC BY 2.0
+    licence_url: https://creativecommons.org/licenses/by/2.0
+    page: https://commons.wikimedia.org/wiki/File:Circuit_Zandvoort_motorsport_race_track_in_the_Netherlands_(46940292845).jpg
+    sha1: 061e60a0ed7fdf40e7f3326239a03a5175f7ce1d

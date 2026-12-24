@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "@fontsource-variable/sofia-sans";
+@import "@fontsource-variable/sofia-sans-extra-condensed";
+@import "@fontsource-variable/sofia-sans-extra-condensed/wght-italic.css";
+
+/* The values live in lib/theme.ts and reach the page through app/layout.tsx. See docs/DESIGN.md. */
+@theme inline {
+  --color-tarmac: var(--tarmac);
+  --color-wall: var(--wall);
+  --color-rail: var(--rail);
+  --color-edge: var(--edge);
+  --color-chalk: var(--chalk);
+  --color-mist: var(--mist);
+  --color-call: var(--call);
+  --color-alarm: var(--alarm);
+  --color-race: var(--race);
+  --color-race-deep: var(--race-deep);
+
+  --font-sans: "Sofia Sans Variable", system-ui, sans-serif;
+  --font-board:
+    "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif;
+
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-slab: slab var(--scene) var(--ease-arrive) backwards;
+  --animate-grow: grow var(--scene) var(--ease-arrive) backwards;
+
+  @keyframes slab {
+    from {
+      transform: skewX(-12deg) scaleX(0);
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+html {
+  background: var(--tarmac);
+  color: var(--chalk);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  /* Lap times and gaps must line up in columns. */
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--call);
+  outline-offset: 2px;
+}
+
+/* Names and large numerals: read at speed, not lined up. */
+.font-board {
+  font-variant-numeric: proportional-nums;
+}
+.title {
+  font-family: var(--font-board);
+  font-style: italic;
+  font-weight: 900;
+  font-variant-numeric: proportional-nums;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+
+/* A slanted block behind its content. The angle is that of the italic, at any height. */
+@utility slab {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: skewX(-12deg);
+    background: var(--slab, var(--wall));
+    transition: background-color var(--quick);
+  }
+}
+
+/* Red and white, like the edge of a corner. Once per page, away from any chart. */
+@utility kerb {
+  height: 7px;
+  background: repeating-linear-gradient(
+    102deg,
+    var(--race) 0 26px,
+    var(--chalk) 26px 52px
+  );
+}
+
+/* Woven carbon, barely there. */
+@utility carbon {
+  background-color: var(--tarmac);
+  background-image:
+    linear-gradient(
+      45deg,
+      rgb(255 255 255 / 0.022) 25%,
+      transparent 25% 75%,
+      rgb(255 255 255 / 0.022) 75%
+    ),
+    linear-gradient(
+      45deg,
+      rgb(255 255 255 / 0.022) 25%,
+      transparent 25% 75%,
+      rgb(255 255 255 / 0.022) 75%
+    );
+  background-size: 6px 6px;
+  background-position:
+    0 0,
+    3px 3px;
+}
+
+/* Bars of the strategy chart are drawn from left to right, once. */
+@keyframes draw-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+.draw-in {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: draw-in var(--scene) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Chances: they grow in once, and move when the answer changes. */
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+.grow-up {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow-up var(--scene) cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--scene) cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* The outline on a race card is drawn like a lap when the card is chosen. */
+.lap-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+a:hover .lap-line,
+a:focus-visible .lap-line {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--scene) cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

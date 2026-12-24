@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: "Pit-Wall: an F1 race strategy simulator and optimizer"
+type: software
+authors:
+  - family-names: Boudjabout
+    given-names: Yacine
+version: 1.0.0
+date-released: "2026-12-24"
+license: MIT
+keywords: [formula 1, race strategy, simulation, monte carlo, optimization]
