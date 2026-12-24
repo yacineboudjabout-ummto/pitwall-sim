@@ -1,5 +1,5 @@
 # The dashboard: plain files, so Node stays out of the final image.
-FROM node:22-slim AS dashboard
+FROM node:26-slim AS dashboard
 WORKDIR /src
 RUN npm install --global --silent pnpm@12.30.1
 COPY frontend/package.json frontend/pnpm-lock.yaml ./
