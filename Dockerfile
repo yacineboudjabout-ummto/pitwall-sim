@@ -9,7 +9,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm build
 
 # A virtual environment with the package, its configs and the dashboard inside.
-FROM python:3.13-slim AS package
+FROM python:3.15-slim AS package
 COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /bin/uv
 ENV UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never UV_PROJECT_ENVIRONMENT=/app
 WORKDIR /src
@@ -20,7 +20,7 @@ COPY backend/ backend/
 COPY --from=dashboard /src/out backend/pitwall/_dashboard
 RUN uv sync --locked --no-dev --no-editable --compile-bytecode
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 LABEL org.opencontainers.image.title="Pit-Wall" \
       org.opencontainers.image.description="F1 race strategy simulator and optimizer. Unofficial project." \
       org.opencontainers.image.licenses="MIT"
